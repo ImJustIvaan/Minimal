@@ -55,3 +55,9 @@
 - `v3/clock-web-desktop.png` – capture of https://clock.gominimal.app (the owner's own site).
 - `v3/qr-clock-download.png` → https://clock.gominimal.app/download ; `v3/qr-gominimal.png` → https://gominimal.app
   (generated locally with python `qrcode`; decoded back to the exact URLs with OpenCV, also from the rendered video frames).
+
+## Thumbnail / cover
+- `v3/minimal-clock-web-favicon.svg` – the Minimal Clock web app's favicon, served by the owner's site at https://clock.gominimal.app/favicon.svg
+  (unmodified). It is the web favicon; no separate Clock App Store icon exists in the brand repo.
+- `thumbnail.png` (1280×720) and `cover-9x16.png` (1080×1920) are made by `video/make-thumbnail.js` from `video/thumbnail.html`
+  using the logos above plus Tux (see Tux terms above).

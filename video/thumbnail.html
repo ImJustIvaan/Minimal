@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Minimal thumbnail</title>
+<style>
+@font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif-latin.woff2") format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter","Inter Display",sans-serif;-webkit-font-smoothing:antialiased;color:#0e0f12;overflow:hidden}
+.stage{position:absolute;inset:0;background:linear-gradient(180deg,#fff,#f1f2f7);overflow:hidden}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(20,22,30,.09) 1.2px,transparent 1.4px);background-size:30px 30px;opacity:.7}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#eceef4 45%,#d6d9e4 100%);box-shadow:0 50px 100px rgba(40,44,60,.12),inset -20px -30px 60px rgba(120,126,150,.12)}
+.ab{position:absolute}
+.intro{font-family:"Instrument Serif",serif;letter-spacing:-.01em;line-height:1}
+.big{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em;line-height:1}
+.ic{position:absolute;border-radius:22.5%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(20,22,30,.08),0 18px 40px rgba(30,34,50,.18)}
+.ic img{width:100%;height:100%;display:block}
+.ic.clk{background:#fff;padding:0}
+.ic.clk img{padding:12%;object-fit:contain}
+</style></head><body>
+<div class="stage"><div class="dots"></div>
+<div class="orb" id="o1"></div><div class="orb" id="o2"></div>
+<div class="ab intro" id="a"></div><div class="ab big" id="b"></div>
+<div class="ic clk" id="i1"><img src="assets/v3/minimal-clock-web-favicon.svg"></div>
+<div class="ic" id="i2"><img src="assets/v3/minimal-mail-icon.png"></div>
+<div class="ic" id="i3"><img src="assets/v3/minimal-notes-icon.png"></div>
+<img class="ab" id="logo" src="assets/minimal-logo.png">
+<img class="ab" id="tux" src="assets/Tux.svg">
+</div>
+<script>
+const V=location.search.includes('v');
+const g=id=>document.getElementById(id);
+function put(id,o){const e=g(id);for(const k in o)e.style[k]=typeof o[k]==='number'?o[k]+'px':o[k];}
+document.getElementById('a').textContent='Introducing';document.getElementById('b').textContent='Minimal';
+if(!V){ // 1280x720
+ put('o1',{width:560,height:560,left:-190,top:420});put('o2',{width:380,height:380,left:1000,top:-150});
+ put('a',{left:78,top:92,fontSize:128});put('b',{left:66,top:208,fontSize:262});
+ [['i1',78],['i2',250],['i3',422]].forEach(([id,l])=>put(id,{left:l,top:512,width:140,height:140}));
+ put('logo',{width:210,left:1010,top:70});put('tux',{height:230,left:1030,top:330});
+}else{ // 1080x1920, key content inside y 260..1500
+ put('o1',{width:700,height:700,left:-260,top:1280});put('o2',{width:460,height:460,left:760,top:-140});
+ put('logo',{width:230,left:425,top:290});
+ put('a',{left:0,width:1080,top:640,textAlign:'center',fontSize:170});put('b',{left:0,width:1080,top:800,textAlign:'center',fontSize:255});
+ [['i1',150],['i2',420],['i3',690]].forEach(([id,l])=>put(id,{left:l,top:1130,width:240,height:240}));
+ put('tux',{height:230,left:464,top:1270+130});g('tux').style.top='1405px';g('tux').style.height='120px';g('tux').style.left='480px';
+}
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>
