@@ -1,0 +1,227 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Minimal intro 9:16</title><style>
+@font-face{font-family:"Instrument Serif";src:url("../fonts/instrument-serif-latin.woff2") format("woff2");font-weight:400}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+body{font-family:"Inter","Inter Display",system-ui,sans-serif;color:#0e0f12;-webkit-font-smoothing:antialiased}
+.stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f4f5f8 100%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(20,22,30,.09) 1.2px,transparent 1.4px);background-size:34px 34px;opacity:.7}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#eceef4 45%,#d9dce6 100%);box-shadow:0 60px 120px rgba(40,44,60,.10),inset -20px -30px 60px rgba(120,126,150,.12)}
+.scene{position:absolute;inset:0}
+.abs{position:absolute;left:0;width:1080px;text-align:center;padding:0 50px}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+.w{display:inline-block;white-space:pre}
+.sans{font-family:"Inter Display","Inter",sans-serif;font-weight:700;letter-spacing:-.04em}
+.sub{font-size:40px;line-height:1.35;color:#4b4f59;font-weight:500;letter-spacing:-.01em}
+.feat{font-size:34px;font-weight:500;color:#2a2d36;display:flex;align-items:flex-start;gap:18px;letter-spacing:-.01em;line-height:1.25;margin-bottom:26px}
+.feat i{width:11px;height:11px;border-radius:50%;background:#16171c;display:block;margin-top:13px;flex:none}
+.phone{position:absolute;left:0;top:0;width:448px;height:850px;border-radius:78px;background:#0b0b0d;padding:14px;box-shadow:0 0 0 2px #2a2b30 inset,0 0 0 1.5px #c9ccd6,0 60px 120px rgba(25,28,40,.28),0 20px 40px rgba(25,28,40,.18)}
+.screen{width:420px;height:822px;border-radius:64px;overflow:hidden;background:#000;position:relative}
+.screen img{position:absolute;left:0;top:0;width:420px;height:822px;object-fit:cover}
+.name{font-family:"Inter Display","Inter",sans-serif;font-weight:700;letter-spacing:-.045em;font-size:190px;line-height:1;color:#0e0f12}
+.name sup{font-size:.28em;vertical-align:top;position:relative;top:.22em;margin-left:.05em;letter-spacing:0;font-weight:600}
+.cap{font-size:40px;font-weight:500;color:#4b4f59}
+.soon{display:inline-flex;align-items:center;gap:18px;height:84px;padding:0 48px;border-radius:999px;font-size:32px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#1c1d22;background:linear-gradient(180deg,#fff,#f3f4f8);box-shadow:0 0 0 1px rgba(20,22,30,.10),0 1px 0 #fff inset,0 12px 30px rgba(30,34,50,.09)}
+.soon i{width:13px;height:13px;border-radius:50%;background:#1c1d22;display:block}
+.appicon{position:absolute;border-radius:22.5%;overflow:hidden;box-shadow:0 0 0 1px rgba(20,22,30,.07),0 24px 60px rgba(30,34,50,.16)}
+.appicon img{width:100%;height:100%;display:block}
+.qrcard{position:absolute;background:#fff;border-radius:28px;padding:14px;box-shadow:0 0 0 1px rgba(20,22,30,.08),0 18px 44px rgba(30,34,50,.12)}
+.qrcard img{width:100%;height:100%;display:block}
+.card{position:absolute;left:90px;width:900px;height:230px;border-radius:44px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(244,245,250,.9));box-shadow:0 0 0 1px rgba(20,22,30,.07),0 1px 0 #fff inset,0 24px 60px rgba(30,34,50,.12);display:flex;align-items:center}
+.card .lg{width:330px;display:flex;align-items:center;justify-content:center}
+.card .hd{font-size:46px;font-weight:600;letter-spacing:-.02em;color:#16171c}
+.browser{position:absolute;left:60px;width:960px;height:616px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(20,22,30,.12),0 30px 70px rgba(30,34,50,.18)}
+.browser .bar{height:46px;background:#eef0f4;display:flex;align-items:center;gap:9px;padding-left:20px;border-bottom:1px solid rgba(20,22,30,.08)}
+.browser .bar b{width:13px;height:13px;border-radius:50%;background:#c9ccd6;display:block}
+.browser img{width:960px;height:570px;object-fit:cover;object-position:top;display:block}
+.cred{position:absolute;left:80px;width:920px;font-size:25.5px;line-height:1.42;color:#4b4f59;font-weight:500}
+.cred b{color:#16171c;font-weight:600}
+.linux{font-size:170px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.linux sup{font-size:.34em;vertical-align:top;position:relative;top:.12em;margin-left:.06em;font-weight:600}
+img.logo{position:absolute;display:block}
+</style></head><body><div class="stage"><div class="dots"></div>
+<div class="orb" id="o1" style="width:700px;height:700px;left:-260px;top:1250px"></div>
+<div class="orb" id="o2" style="width:460px;height:460px;left:760px;top:-140px"></div>
+<div class="orb" id="o3" style="width:320px;height:320px;left:800px;top:1450px;opacity:.8"></div>
+
+<div class="scene"><div class="abs serif" id="t0" style="top:690px;font-size:176px;line-height:1.02"></div></div>
+<div class="scene"><img class="logo" id="logo1" src="assets/minimal-logo.png" style="width:560px;left:260px;top:680px"></div>
+<div class="scene">
+ <div class="abs serif" id="t2a" style="top:690px;font-size:106px;line-height:1.05"></div>
+ <div class="abs serif" id="t2b" style="top:815px;font-size:106px;line-height:1.05"></div>
+ <div class="abs serif" id="t2c" style="top:940px;font-size:106px;line-height:1.05"></div>
+</div>
+
+<div class="scene" id="s4">
+ <img id="badge4" src="assets/minimal-logo.png" style="position:absolute;width:76px;left:502px;top:250px">
+ <div class="abs serif" id="t4a" style="top:340px;font-size:118px;line-height:1.05"></div>
+ <div class="abs sub" id="t4b" style="top:480px;font-size:33px"></div>
+ <div style="position:absolute;left:50px;top:565px"><div style="zoom:.7;position:relative;width:448px;height:850px"><div class="phone" id="phone"><div class="screen"><img src="assets/minimal-clock-screenshot.png"></div></div></div></div>
+ <div id="f4" style="position:absolute;left:420px;top:640px;width:600px">
+  <div class="feat"><i></i><span>Digital and analog clock</span></div>
+  <div class="feat"><i></i><span>World clocks</span></div>
+  <div class="feat"><i></i><span>Timers and a stopwatch</span></div>
+  <div class="feat"><i></i><span>Countdowns that sync across devices</span></div>
+ </div>
+ <img id="badge" src="assets/v3/app-store-badge-black-en-us.svg" style="position:absolute;left:80px;top:1262px;height:100px">
+ <div class="qrcard" id="qr4" style="left:440px;top:1190px;width:240px;height:240px;padding:12px;border-radius:24px"><img src="assets/v3/qr-clock-download.png"></div>
+ <div id="cap4" style="position:absolute;left:712px;top:1275px;width:300px;font-size:30px;line-height:1.35;font-weight:500;color:#4b4f59">Scan for all downloads</div>
+ <div id="lnk4" style="position:absolute;left:0;width:1080px;text-align:center;top:1448px;font-size:47px;font-weight:600;letter-spacing:-.025em;color:#16171c;white-space:nowrap">https://clock.gominimal.app</div>
+</div>
+
+<div class="scene">
+ <div class="appicon" id="icon5" style="width:380px;height:380px;left:350px;top:400px;border-radius:0;box-shadow:none;overflow:visible"><img src="assets/v3/minimal-mail-icon.png"></div>
+ <div class="abs serif" id="t5a" style="top:860px;font-size:160px;line-height:1.05"></div>
+ <div class="abs" id="t5b" style="top:1090px"><span class="soon"><i></i>Coming soon</span></div>
+</div>
+<div class="scene">
+ <div class="appicon" id="icon6" style="width:380px;height:380px;left:350px;top:400px"><img src="assets/v3/minimal-notes-icon.png"></div>
+ <div class="abs serif" id="t6a" style="top:860px;font-size:160px;line-height:1.05"></div>
+ <div class="abs sub" id="t6b" style="top:1085px;font-size:46px"></div>
+</div>
+
+<div class="scene"><div class="abs name" id="n1" style="top:290px">iPhone</div><img id="d1" src="assets/v3/iphone.png" style="position:absolute;left:305px;top:530px;height:960px"></div>
+<div class="scene"><div class="abs name" id="n2" style="top:290px">iPad</div><img id="d2" src="assets/v3/ipad.png" style="position:absolute;left:195px;top:530px;height:950px"></div>
+<div class="scene"><div class="abs name" id="n3" style="top:290px">Mac</div><img id="d3" src="assets/v3/mac.png" style="position:absolute;left:50px;top:735px;width:980px"></div>
+<div class="scene"><div class="abs name" id="n4" style="top:790px;font-size:210px">Windows</div></div>
+<div class="scene"><div class="abs name" id="n5" style="top:290px">Android<sup>™</sup></div><img id="d5" src="assets/v3/android-robot-head.svg" style="position:absolute;left:220px;top:800px;width:640px"></div>
+<div class="scene"><div class="abs name" id="n6" style="top:300px">Web</div><div class="abs cap" id="c6" style="top:500px">clock.gominimal.app</div>
+ <div class="browser" id="d6" style="top:760px"><div class="bar"><b></b><b></b><b></b></div><img src="assets/v3/clock-web-desktop.png"></div></div>
+
+<div class="scene">
+ <div class="abs sans" id="t8a" style="top:290px;font-size:132px;line-height:1.05"></div>
+ <img class="logo" id="tux" src="assets/Tux.svg" style="height:520px;left:327px;top:650px">
+ <div class="abs linux" id="t8b" style="top:1240px">Linux<sup>®</sup></div>
+</div>
+
+<div class="scene" id="s10">
+ <div class="abs serif" id="t10" style="top:290px;font-size:128px"></div>
+ <div class="card" id="k1" style="top:560px"><div class="lg"><img src="assets/v3/x-logo-black.png" style="height:120px"></div><div class="hd">@aMinimalSocial</div></div>
+ <div class="card" id="k2" style="top:830px"><div class="lg"><img src="assets/v3/instagram-glyph-gradient.svg" style="height:150px"></div><div class="hd">@aMinimalSocial</div></div>
+ <div class="card" id="k3" style="top:1100px"><div class="lg"><img src="assets/v3/youtube-logo.png" style="height:104px"></div><div class="hd">@aMinimalSocial</div></div>
+</div>
+
+<div class="scene">
+ <img class="logo" id="logo9" src="assets/minimal-logo.png" style="width:200px;left:440px;top:270px">
+ <div class="abs serif" id="t9a" style="top:520px;font-size:112px;line-height:1.05"></div>
+ <div class="abs" id="t9b" style="top:790px;font-size:58px;font-weight:600;letter-spacing:-.025em;color:#16171c">https://gominimal.app</div>
+ <div class="qrcard" id="qr9" style="left:310px;top:910px;width:460px;height:460px"><img src="assets/v3/qr-gominimal.png"></div>
+ <div class="abs" id="t9c" style="top:1395px;font-size:32px;font-weight:500;color:#4b4f59">Scan to visit</div>
+</div>
+
+<div class="scene" id="s11">
+ <div class="serif" id="t11" style="position:absolute;left:80px;top:250px;font-size:88px">Credits</div>
+ <div class="cred" id="cr1" style="top:370px"><b>Linux®</b> is the registered trademark of Linus Torvalds in the U.S. and other countries. Tux the penguin by Larry Ewing, Simon Budig and Garrett LeSage (Wikimedia Commons).</div>
+ <div class="cred" id="cr2" style="top:535px"><b>Apple, the Apple logo, iPhone, iPad, Mac</b> and <b>App Store</b> are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Apple product images and the App Store badge are used under Apple’s marketing guidelines; Apple does not sponsor or endorse Minimal.</div>
+ <div class="cred" id="cr3" style="top:805px"><b>Microsoft</b> and <b>Windows</b> are trademarks of the Microsoft group of companies.</div>
+ <div class="cred" id="cr4" style="top:895px"><b>Android</b> is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</div>
+ <div class="cred" id="cr5" style="top:1105px"><b>YouTube</b> and the YouTube logo are trademarks of Google LLC. <b>Instagram</b> is a trademark of Meta. <b>X</b> and the X logo are trademarks of X Corp.</div>
+ <div class="cred" id="cr6" style="top:1245px">Music: “Earth” by holizna (CC0). Mac, iPad and Web screens show the Minimal Clock web app. All other marks belong to their respective owners.</div>
+</div>
+</div>
+<script>
+// ---------- tiny deterministic timeline engine ----------
+function bez(x1,y1,x2,y2){
+  const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const sx=t=>((ax*t+bx)*t+cx)*t, sy=t=>((ay*t+by)*t+cy)*t, dx=t=>(3*ax*t+2*bx)*t+cx;
+  return x=>{ if(x<=0)return 0; if(x>=1)return 1; let t=x;
+    for(let i=0;i<8;i++){const e=sx(t)-x; if(Math.abs(e)<1e-6)break; const d=dx(t); if(Math.abs(d)<1e-6)break; t-=e/d;}
+    return sy(t);};
+}
+const EASE={out:bez(.16,1,.3,1),io:bez(.65,0,.35,1),soft:bez(.22,1,.36,1),lin:x=>x,inn:bez(.55,0,1,.45)};
+const DEF={o:1,x:0,y:0,s:1,b:0,ry:0,rx:0,dx:0,rz:0};
+const tweens=new Map(); // el -> prop -> [..]
+function tw(el,prop,from,to,t0,dur,ease='out'){
+  if(!tweens.has(el))tweens.set(el,{}); const m=tweens.get(el);
+  (m[prop]=m[prop]||[]).push({from,to,t0,dur,ease:EASE[ease]});
+  m[prop].sort((a,b)=>a.t0-b.t0);
+}
+function val(list,t,d){
+  if(!list)return d; if(t<list[0].t0)return list[0].from;
+  let k=list[0]; for(const q of list){ if(q.t0<=t)k=q; }
+  const p=Math.min(1,Math.max(0,(t-k.t0)/k.dur)); return k.from+(k.to-k.from)*k.ease(p);
+}
+function renderAt(t){
+  for(const [el,m] of tweens){
+    const v={}; for(const p in DEF)v[p]=val(m[p],t,DEF[p]);
+    el.style.opacity=v.o;
+    el.style.visibility=v.o<=0.001?'hidden':'visible';
+    el.style.transform=`perspective(1600px) translate(${v.x+v.dx}px,${v.y}px) rotateZ(${v.rz}deg) rotateX(${v.rx}deg) rotateY(${v.ry}deg) scale(${v.s})`;
+    el.style.filter=v.b>0.05?`blur(${v.b}px)`:'none';
+  }
+  // slow ambient drift of spheres
+  const d=(id,ax,ay,ph)=>{const e=document.getElementById(id);e.style.transform=`translate(${Math.sin(t*.25+ph)*ax}px,${Math.cos(t*.21+ph)*ay}px)`};
+  d('o1',40,30,0);d('o2',30,40,2);d('o3',36,26,4);
+}
+// text helper: split to words, rise+blur in, staggered
+function words(el,text,t0,stag=0.09,dur=1.1,rise=34,blur=14,opts={}){
+  el.innerHTML='';
+  text.split(' ').forEach((w,i,arr)=>{
+    const s=document.createElement('span');s.className='w';s.textContent=w+(i<arr.length-1?' ':'');
+    if(opts.muted&&opts.muted.includes(w))s.style.color='#8b8f9a';
+    el.appendChild(s);if(opts.br===i){el.appendChild(document.createElement('br'));}
+    tw(s,'o',0,1,t0+i*stag,dur*.8,'out');tw(s,'y',rise,0,t0+i*stag,dur,'out');tw(s,'b',blur,0,t0+i*stag,dur,'out');
+  });
+}
+function sceneOut(el,t0,dur=.8,dy=-26){tw(el,'o',1,0,t0,dur,'io');tw(el,'y',0,dy,t0,dur,'io');tw(el,'b',0,10,t0,dur,'io');}
+function inUp(el,t0,dur=1.2,rise=40,blur=14,s0=1){tw(el,'o',0,1,t0,dur*.75,'out');tw(el,'y',rise,0,t0,dur,'out');tw(el,'b',blur,0,t0,dur,'out');if(s0!==1)tw(el,'s',s0,1,t0,dur,'out');}
+const $=id=>document.getElementById(id);
+
+// ---------- vertical timeline (seconds) ----------
+const T={end:65};window.DURATION=T.end;
+const IN=1300,OUT=-1500;
+function sweepIn(el,t0,dur=1.2,fromX=IN,blur=14,ease='out'){tw(el,'o',0,1,t0,dur*.45,'out');tw(el,'x',fromX,0,t0,dur,ease);tw(el,'b',blur,0,t0,dur*.8,'out');}
+function sweepOut(el,t0,dur=.9,toX=OUT){tw(el,'x',0,toX,t0,dur,'io');tw(el,'o',1,0,t0+dur*.5,dur*.5,'io');tw(el,'b',0,12,t0+dur*.3,dur*.7,'io');}
+function plainIn(el,t0,dur=1.1,fromX=IN){tw(el,'o',0,1,t0,dur*.4,'out');tw(el,'x',fromX,0,t0,dur,'out');}
+function plainOut(el,t0,dur=.8,toX=OUT){tw(el,'x',0,toX,t0,dur,'io');tw(el,'o',1,0,t0+dur*.5,dur*.5,'io');}
+function drift(el,t0,t1,px){tw(el,'dx',0,px,t0,t1-t0,'lin');}
+// 0 opening
+words($('t0'),'Introducing Minimal',.3,.14,1.3,44,16);sweepOut($('t0'),2.9,1.0,-1700);
+// 1 logo
+{const l=$('logo1');sweepIn(l,3.3,1.4,1500,16);tw(l,'rz',14,0,3.3,1.4,'out');tw(l,'s',.9,1,3.3,1.4,'out');sweepOut(l,5.0,1.0,-1700);}
+// 2 statement
+{words($('t2a'),'Minimal is a tech brand',5.8,.08,1.1,30,12);words($('t2b'),'that makes simple apps.',6.6,.08,1.1,30,12);words($('t2c'),'For everything complex.',7.6,.08,1.1,30,12);
+ [$('t2a'),$('t2b'),$('t2c')].forEach((e,i)=>{tw(e,'x',500,0,5.7+i*.5,1.4,'out');sweepOut(e,10.0+i*.1,1.0,-1700);});}
+// 3 Clock
+{const o=10.8;const ph=$('phone');
+ sweepIn($('badge4'),o+.1,1.2,-1300,10);words($('t4a'),'Minimal Clock',o+.4,.1,1.1,26,10);tw($('t4a'),'x',-800,0,o+.3,1.3,'out');
+ $('t4b').textContent='Clock, timer, stopwatch and countdowns.';sweepIn($('t4b'),o+.9,1.2,-1200,8);
+ sweepIn(ph,o+.2,1.5,-1400,12);tw(ph,'ry',-30,0,o+.2,1.6,'out');tw(ph,'rz',-8,0,o+.2,1.6,'out');
+ [...$('f4').children].forEach((f,i)=>sweepIn(f,o+1.4+i*.22,1.1,1300,6));
+ plainIn($('badge'),o+2.7,1.1,-1300);sweepIn($('qr4'),o+2.9,1.2,1300,0);sweepIn($('cap4'),o+3.1,1.1,1300,4);sweepIn($('lnk4'),o+3.3,1.1,-1300,4);
+ const ex=o+6.9;
+ [$('badge4'),$('t4a'),$('t4b'),...[...$('f4').children]].forEach((p,i)=>sweepOut(p,ex+i*.05,.9,-1500));
+ sweepOut(ph,ex+.2,1.1,-1500);plainOut($('badge'),ex+.3,.9);sweepOut($('qr4'),ex+.35,.9);sweepOut($('cap4'),ex+.4,.9);sweepOut($('lnk4'),ex+.45,.9);}
+// 4 Mail
+{const i=$('icon5'),a=$('t5a'),b=$('t5b'),m=19.2;
+ sweepIn(i,m,1.4,1500,8);tw(i,'rz',12,0,m,1.4,'out');words(a,'Minimal Mail',m+.6,.1,1.1,34,12);sweepIn(a,m+.5,1.3,1400,8);sweepIn(b,m+1.5,1.2,1300,10);
+ [i,a,b].forEach((e,k)=>drift(e,m+1.6,m+3.3,-40+k*8));sweepOut(i,m+3.0,.9);sweepOut(a,m+3.05,.9);sweepOut(b,m+3.1,.9);}
+// 5 Notes
+{const i=$('icon6'),a=$('t6a'),b=$('t6b'),n=23.0;
+ sweepIn(i,n,1.4,1500,8);tw(i,'rz',12,0,n,1.4,'out');words(a,'Minimal Notes',n+.6,.1,1.1,34,12);sweepIn(a,n+.5,1.3,1400,8);
+ $('t6b').textContent='Local-first notes. With themes.';sweepIn(b,n+1.5,1.2,1300,8);
+ [i,a,b].forEach((e,k)=>drift(e,n+1.6,n+3.3,-40+k*8));sweepOut(i,n+3.0,.9);sweepOut(a,n+3.05,.9);sweepOut(b,n+3.1,.9);}
+// 6 platforms — one slide each; Apple images plain (no tilt/blur/shadow)
+{const base=26.9,step=2.0;
+ const slide=(k,n,d,plain)=>{const p=base+k*step;sweepIn(n,p,1.1,IN,8);plain?plainIn(d,p+.1,1.1,IN):sweepIn(d,p+.1,1.2,IN,5);sweepOut(n,p+1.4,.7,OUT);plain?plainOut(d,p+1.4,.7):sweepOut(d,p+1.4,.7);};
+ slide(0,$('n1'),$('d1'),true);slide(1,$('n2'),$('d2'),true);slide(2,$('n3'),$('d3'),true);
+ {const p=base+3*step;sweepIn($('n4'),p,1.2,IN,8);sweepOut($('n4'),p+1.4,.7);}
+ slide(4,$('n5'),$('d5'),false);
+ {const p=base+5*step;sweepIn($('n6'),p,1.1,IN,8);sweepIn($('c6'),p+.25,1.0,IN,6);sweepIn($('d6'),p+.15,1.2,IN,5);sweepOut($('n6'),p+1.4,.7);sweepOut($('c6'),p+1.43,.7);sweepOut($('d6'),p+1.4,.7);}}
+// 7 Tux
+{const a=$('t8a');words(a,'Including for the Tux',39.0,.11,1.1,30,12,{br:1});sweepIn(a,38.9,1.2,1400,6);
+ const tx=$('tux');sweepIn(tx,40.2,1.5,1500,12);tw(tx,'rz',-35,0,40.2,1.5,'out');tw(tx,'s',.8,1,40.2,1.5,'out');
+ const lx=$('t8b');sweepIn(lx,41.5,1.3,-1400,10);
+ sweepOut(a,44.0,.9);sweepOut(tx,44.05,.9);sweepOut(lx,44.1,.9);}
+// 8 Socials
+{words($('t10'),'Follow us on',45.2,.1,1.1,30,12);sweepIn($('t10'),45.1,1.2,1400,6);
+ [$('k1'),$('k2'),$('k3')].forEach((k,i)=>{sweepIn(k,46.0+i*.25,1.3,IN+i*200,5);sweepOut(k,49.2+i*.1,.9);});sweepOut($('t10'),49.1,.9);}
+// 9 Final
+{const lg=$('logo9');sweepIn(lg,50.4,1.3,1500,12);tw(lg,'rz',12,0,50.4,1.3,'out');
+ words($('t9a'),'Check out the latest news',51.0,.09,1.1,28,10);sweepIn($('t9a'),50.9,1.3,1300,5);
+ sweepIn($('t9b'),51.7,1.2,-1300,5);sweepIn($('qr9'),52.0,1.4,1500,0);sweepIn($('t9c'),52.4,1.1,1500,3);
+ [lg,$('t9a'),$('t9b'),$('qr9'),$('t9c')].forEach((e,i)=>sweepOut(e,56.1+i*.06,.9));}
+// 10 Credits
+{sweepIn($('t11'),57.0,1.2,1300,6);['cr1','cr2','cr3','cr4','cr5','cr6'].forEach((id,i)=>sweepIn($(id),57.3+i*.28,1.2,1300,4));
+ tw($('s11'),'o',1,0,T.end-.9,.9,'io');}
+document.fonts.ready.then(()=>{window.READY=true;renderAt(0);});
+</script></body></html>
