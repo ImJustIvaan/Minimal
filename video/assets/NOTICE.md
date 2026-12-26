@@ -57,7 +57,7 @@
   (generated locally with python `qrcode`; decoded back to the exact URLs with OpenCV, also from the rendered video frames).
 
 ## Thumbnail / cover
-- `v3/minimal-clock-web-favicon.svg` – the Minimal Clock web app's favicon, served by the owner's site at https://clock.gominimal.app/favicon.svg
-  (unmodified). It is the web favicon; no separate Clock App Store icon exists in the brand repo.
-- `thumbnail.png` (1280×720) and `cover-9x16.png` (1080×1920) are made by `video/make-thumbnail.js` from `video/thumbnail.html`
-  using the logos above plus Tux (see Tux terms above).
+- `thumbnail.png` (1280x720) and `cover-9x16.png` (1080x1920) are made by `video/make-thumbnail.js` from `video/thumbnail.html`.
+  They use the Minimal brand logo (`assets/minimal-logo.png`) plus three generic clock / mail / notes line icons drawn
+  as simple inline SVG shapes in `thumbnail.html` (original artwork, no icon set, no third-party licence). The thumbnail no longer
+  contains Tux or any Minimal Clock/Mail/Notes app logo or favicon.

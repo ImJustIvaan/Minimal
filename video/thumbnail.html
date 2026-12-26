@@ -10,18 +10,15 @@ body{font-family:"Inter","Inter Display",sans-serif;-webkit-font-smoothing:antia
 .intro{font-family:"Instrument Serif",serif;letter-spacing:-.01em;line-height:1}
 .big{font-family:"Inter Display","Inter",sans-serif;font-weight:800;letter-spacing:-.05em;line-height:1}
 .ic{position:absolute;border-radius:22.5%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(20,22,30,.08),0 18px 40px rgba(30,34,50,.18)}
-.ic img{width:100%;height:100%;display:block}
-.ic.clk{background:#fff;padding:0}
-.ic.clk img{padding:12%;object-fit:contain}
+.ic svg{width:100%;height:100%;display:block;padding:24%}
 </style></head><body>
 <div class="stage"><div class="dots"></div>
 <div class="orb" id="o1"></div><div class="orb" id="o2"></div>
 <div class="ab intro" id="a"></div><div class="ab big" id="b"></div>
-<div class="ic clk" id="i1"><img src="assets/v3/minimal-clock-web-favicon.svg"></div>
-<div class="ic" id="i2"><img src="assets/v3/minimal-mail-icon.png"></div>
-<div class="ic" id="i3"><img src="assets/v3/minimal-notes-icon.png"></div>
+<div class="ic" id="i1"><svg viewBox="0 0 48 48" fill="none" stroke="#16171c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/></svg></div>
+<div class="ic" id="i2"><svg viewBox="0 0 48 48" fill="none" stroke="#16171c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="11" width="34" height="26" rx="5"/><path d="M8 15l16 12 16-12"/></svg></div>
+<div class="ic" id="i3"><svg viewBox="0 0 48 48" fill="none" stroke="#16171c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h17l7 7v25a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/><path d="M30 7v7h7M17 22h14M17 28h14M17 34h8"/></svg></div>
 <img class="ab" id="logo" src="assets/minimal-logo.png">
-<img class="ab" id="tux" src="assets/Tux.svg">
 </div>
 <script>
 const V=location.search.includes('v');
@@ -30,15 +27,14 @@ function put(id,o){const e=g(id);for(const k in o)e.style[k]=typeof o[k]==='numb
 document.getElementById('a').textContent='Introducing';document.getElementById('b').textContent='Minimal';
 if(!V){ // 1280x720
  put('o1',{width:560,height:560,left:-190,top:420});put('o2',{width:380,height:380,left:1000,top:-150});
- put('a',{left:78,top:92,fontSize:128});put('b',{left:66,top:208,fontSize:262});
- [['i1',78],['i2',250],['i3',422]].forEach(([id,l])=>put(id,{left:l,top:512,width:140,height:140}));
- put('logo',{width:210,left:1010,top:70});put('tux',{height:230,left:1030,top:330});
+ put('a',{left:90,top:150,fontSize:132});put('b',{left:84,top:290,fontSize:176});
+ [['i1',90],['i2',250],['i3',410]].forEach(([id,l])=>put(id,{left:l,top:500,width:120,height:120,borderRadius:'26px'}));
+ put('logo',{width:230,left:930,top:240});
 }else{ // 1080x1920, key content inside y 260..1500
  put('o1',{width:700,height:700,left:-260,top:1280});put('o2',{width:460,height:460,left:760,top:-140});
- put('logo',{width:230,left:425,top:290});
- put('a',{left:0,width:1080,top:640,textAlign:'center',fontSize:170});put('b',{left:0,width:1080,top:800,textAlign:'center',fontSize:255});
- [['i1',150],['i2',420],['i3',690]].forEach(([id,l])=>put(id,{left:l,top:1130,width:240,height:240}));
- put('tux',{height:230,left:464,top:1270+130});g('tux').style.top='1405px';g('tux').style.height='120px';g('tux').style.left='480px';
+ put('logo',{width:240,left:420,top:420});
+ put('a',{left:0,width:1080,top:760,textAlign:'center',fontSize:150});put('b',{left:0,width:1080,top:910,textAlign:'center',fontSize:170});
+ [['i1',210],['i2',420],['i3',630]].forEach(([id,l])=>put(id,{left:l,top:1180,width:210,height:210,borderRadius:'46px'}));
 }
 document.fonts.ready.then(()=>{window.READY=true});
 </script></body></html>
