@@ -3,7 +3,7 @@
 # Usage: ./build.sh   ->  video/minimal-intro.mp4
 set -euo pipefail
 cd "$(dirname "$0")"
-FPS=30; DUR=60.8; N=$(python3 -c "print(int($DUR*$FPS))")
+FPS=30; DUR=86.5; N=$(python3 -c "print(int($DUR*$FPS))")
 FR=$(mktemp -d)
 for i in 0 1 2 3; do node render.js "$FR" $((i*N/4)) $(((i+1)*N/4)) $FPS & done; wait
 ffmpeg -y -v error -framerate $FPS -i "$FR/f%05d.jpg" \

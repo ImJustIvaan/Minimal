@@ -32,6 +32,26 @@ body{font-family:"Inter","Inter Display",system-ui,sans-serif;color:#0e0f12;-web
 .linux sup{font-size:.34em;vertical-align:top;position:relative;top:.12em;margin-left:.06em;font-weight:600}
 .fine{font-size:22px;line-height:1.5;color:#6a6e79;font-weight:500}
 img.logo{position:absolute;display:block}
+
+.name{font-family:"Inter Display","Inter",sans-serif;font-weight:700;letter-spacing:-.045em;font-size:170px;line-height:1;color:#0e0f12}
+.name sup{font-size:.28em;vertical-align:top;position:relative;top:.22em;margin-left:.05em;letter-spacing:0;font-weight:600}
+.cap{font-size:36px;font-weight:500;color:#4b4f59;letter-spacing:-.01em}
+.soon{display:inline-flex;align-items:center;gap:16px;height:68px;padding:0 38px;border-radius:999px;font-size:27px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#1c1d22;
+ background:linear-gradient(180deg,#fff,#f3f4f8);box-shadow:0 0 0 1px rgba(20,22,30,.10),0 1px 0 #fff inset,0 12px 30px rgba(30,34,50,.09)}
+.soon i{width:11px;height:11px;border-radius:50%;background:#1c1d22;display:block}
+.appicon{position:absolute;border-radius:22.5%;overflow:hidden;box-shadow:0 0 0 1px rgba(20,22,30,.07),0 24px 60px rgba(30,34,50,.16)}
+.appicon img{width:100%;height:100%;display:block}
+.qrcard{position:absolute;background:#fff;border-radius:26px;padding:14px;box-shadow:0 0 0 1px rgba(20,22,30,.08),0 18px 44px rgba(30,34,50,.12)}
+.qrcard img{width:100%;height:100%;display:block}
+.card{position:absolute;width:480px;height:400px;border-radius:44px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(244,245,250,.9));box-shadow:0 0 0 1px rgba(20,22,30,.07),0 1px 0 #fff inset,0 24px 60px rgba(30,34,50,.12);text-align:center}
+.card .lg{height:170px;display:flex;align-items:center;justify-content:center;margin-top:62px}
+.card .hd{margin-top:46px;font-size:38px;font-weight:600;letter-spacing:-.02em;color:#16171c}
+.browser{position:absolute;width:1000px;height:640px;border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(20,22,30,.12),0 30px 70px rgba(30,34,50,.18)}
+.browser .bar{height:46px;background:#eef0f4;display:flex;align-items:center;gap:9px;padding-left:20px;border-bottom:1px solid rgba(20,22,30,.08)}
+.browser .bar b{width:13px;height:13px;border-radius:50%;background:#c9ccd6;display:block}
+.browser img{width:1000px;height:594px;object-fit:cover;object-position:top;display:block}
+.cred{font-size:23px;line-height:1.5;color:#4b4f59;font-weight:500;text-align:left}
+.cred b{color:#16171c;font-weight:600}
 </style></head>
 <body>
 <div class="stage" id="stage">
@@ -40,78 +60,97 @@ img.logo{position:absolute;display:block}
   <div class="orb" id="o2" style="width:420px;height:420px;left:1580px;top:-120px"></div>
   <div class="orb" id="o3" style="width:300px;height:300px;left:1500px;top:800px;opacity:.8"></div>
 
-  <!-- S0 opening title -->
-  <div class="scene" id="s0">
-    <div class="abs serif" id="t0" style="top:400px;font-size:190px;line-height:1.05"></div>
-  </div>
-  <!-- S1 logo -->
-  <div class="scene" id="s1">
-    <img class="logo" id="logo1" src="assets/minimal-logo.png" style="width:420px;left:750px;top:330px">
-  </div>
+  <div class="scene" id="s0"><div class="abs serif" id="t0" style="top:400px;font-size:190px;line-height:1.05"></div></div>
+  <div class="scene" id="s1"><img class="logo" id="logo1" src="assets/minimal-logo.png" style="width:420px;left:750px;top:330px"></div>
 
-  <!-- S2 brand statement -->
   <div class="scene" id="s2">
-    <div class="abs serif h1" id="t2a" style="top:330px"></div>
-    <div class="abs serif h1" id="t2b" style="top:480px"></div>
+    <div class="abs serif h1" id="t2a" style="top:270px"></div>
+    <div class="abs serif h1" id="t2b" style="top:425px"></div>
+    <div class="abs serif h1" id="t2c" style="top:580px"></div>
   </div>
 
-  <!-- S3 whole apps -->
-  <div class="scene" id="s3">
-    <div class="abs serif h1" id="t3a" style="top:300px;font-size:176px"></div>
-    <div class="abs serif h1" id="t3b" style="top:490px;font-size:176px"></div>
-    <div class="abs sub" id="t3c" style="top:760px"></div>
-  </div>
-
-  <!-- S4 clock -->
+  <!-- Clock -->
   <div class="scene" id="s4">
-    <div id="c4" style="position:absolute;left:210px;top:150px;width:900px">
-      <img id="badge4" src="assets/minimal-logo.png" style="width:104px;display:block;margin-bottom:22px">
-      <div class="serif" id="t4a" style="font-size:124px;line-height:1.05;margin-bottom:26px"></div>
-      <div class="sub" id="t4b" style="margin-bottom:56px;font-size:38px"></div>
+    <div id="c4" style="position:absolute;left:200px;top:96px;width:900px">
+      <img id="badge4" src="assets/minimal-logo.png" style="width:84px;display:block;margin-bottom:14px">
+      <div class="serif" id="t4a" style="font-size:112px;line-height:1.05;margin-bottom:12px"></div>
+      <div class="sub" id="t4b" style="margin-bottom:26px;font-size:32px"></div>
       <div id="f4">
-        <div class="feat" style="margin-bottom:28px"><i></i><span>Digital and analog clock</span></div>
-        <div class="feat" style="margin-bottom:28px"><i></i><span>World clocks</span></div>
-        <div class="feat" style="margin-bottom:28px"><i></i><span>Timers and a stopwatch</span></div>
-        <div class="feat"><i></i><span>Countdowns that sync across devices</span></div>
+        <div class="feat" style="margin-bottom:12px;font-size:31px"><i></i><span>Digital and analog clock</span></div>
+        <div class="feat" style="margin-bottom:12px;font-size:31px"><i></i><span>World clocks</span></div>
+        <div class="feat" style="margin-bottom:12px;font-size:31px"><i></i><span>Timers and a stopwatch</span></div>
+        <div class="feat" style="font-size:31px"><i></i><span>Countdowns that sync across devices</span></div>
       </div>
+    </div>
+    <div id="r4" style="position:absolute;left:200px;top:700px;width:900px;height:260px">
+      <img id="badge" src="assets/v3/app-store-badge-black-en-us.svg" style="position:absolute;left:0;top:6px;height:84px">
+      <div class="qrcard" id="qr4" style="left:300px;top:0;width:170px;height:170px;padding:10px;border-radius:20px"><img src="assets/v3/qr-clock-download.png"></div>
+      <div style="position:absolute;left:496px;top:44px;font-size:25px;line-height:1.35;font-weight:500;color:#4b4f59;width:300px">Scan for all<br>downloads</div>
+      <div style="position:absolute;left:0;top:196px;font-size:38px;font-weight:600;letter-spacing:-.02em;color:#16171c;white-space:nowrap">https://clock.gominimal.app</div>
     </div>
     <div class="phone" id="phone" style="left:1180px;top:115px"><div class="screen"><img id="shot" src="assets/minimal-clock-screenshot.png"></div></div>
   </div>
 
-  <!-- S5 mail -->
+  <!-- Mail -->
   <div class="scene" id="s5">
-    <div class="abs serif" id="t5a" style="top:340px;font-size:190px;line-height:1.05"></div>
-    <div class="abs" id="t5b" style="top:640px"><span class="pill" style="font-size:44px;padding:24px 52px"><span class="dot" style="width:16px;height:16px"></span>Coming soon</span></div>
+    <div class="appicon" id="icon5" style="width:250px;height:250px;left:835px;top:110px;border-radius:0;box-shadow:none;overflow:visible"><img src="assets/v3/minimal-mail-icon.png"></div>
+    <div class="abs serif" id="t5a" style="top:420px;font-size:170px;line-height:1.05"></div>
+    <div class="abs" id="t5b" style="top:670px"><span class="soon"><i></i>Coming soon</span></div>
   </div>
 
-  <!-- S6 notes -->
+  <!-- Notes -->
   <div class="scene" id="s6">
-    <div class="abs serif" id="t6a" style="top:340px;font-size:190px;line-height:1.05"></div>
-    <div class="abs sub" id="t6b" style="top:640px;font-size:46px"></div>
+    <div class="appicon" id="icon6" style="width:250px;height:250px;left:835px;top:110px"><img src="assets/v3/minimal-notes-icon.png"></div>
+    <div class="abs serif" id="t6a" style="top:420px;font-size:170px;line-height:1.05"></div>
+    <div class="abs sub" id="t6b" style="top:660px;font-size:46px"></div>
   </div>
 
-  <!-- S7 platforms -->
-  <div class="scene" id="s7">
-    <div class="abs serif h1" id="t7a" style="top:300px;font-size:150px"></div>
-    <div class="abs" id="chips" style="top:560px;white-space:nowrap">
-      <span class="chip c">iPhone</span><span class="chip c">iPad</span><span class="chip c">Mac</span><span class="chip c">Windows</span><span class="chip c">Android</span><span class="chip c">Web</span>
-    </div>
+  <!-- Platforms -->
+  <div class="scene" id="p1"><div class="name" id="n1" style="position:absolute;left:220px;top:455px">iPhone</div><img id="d1" src="assets/v3/iphone.png" style="position:absolute;left:1190px;top:90px;height:900px"></div>
+  <div class="scene" id="p2"><div class="name" id="n2" style="position:absolute;left:220px;top:455px">iPad</div><img id="d2" src="assets/v3/ipad.png" style="position:absolute;left:1060px;top:100px;height:880px"></div>
+  <div class="scene" id="p3"><div class="name" id="n3" style="position:absolute;left:220px;top:455px">Mac</div><img id="d3" src="assets/v3/mac.png" style="position:absolute;left:740px;top:215px;width:1020px"></div>
+  <div class="scene" id="p4"><div class="abs name" id="n4" style="top:420px;font-size:230px">Windows</div></div>
+  <div class="scene" id="p5"><div class="name" id="n5" style="position:absolute;left:220px;top:455px">Android<sup>™</sup></div><img id="d5" src="assets/v3/android-robot-head.svg" style="position:absolute;left:1120px;top:360px;width:560px"></div>
+  <div class="scene" id="p6">
+    <div style="position:absolute;left:220px;top:420px"><div class="name" id="n6">Web</div><div class="cap" id="c6" style="margin-top:18px">clock.gominimal.app</div></div>
+    <div class="browser" id="d6" style="left:760px;top:220px"><div class="bar"><b></b><b></b><b></b></div><img src="assets/v3/clock-web-desktop.png"></div>
   </div>
+
+  <!-- Tux -->
   <div class="scene" id="s8">
     <div class="abs h1" id="t8a" style="top:80px;font-size:128px;font-family:'Inter Display','Inter',sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1.05"></div>
     <img class="logo" id="tux" src="assets/Tux.svg" style="height:420px;left:810px;top:290px">
     <div class="abs linux" id="t8b" style="top:790px">Linux<sup>®</sup></div>
   </div>
 
-  <!-- S9 end -->
+  <!-- Socials -->
+  <div class="scene" id="s10">
+    <div class="abs serif h1" id="t10" style="top:130px;font-size:140px"></div>
+    <div class="card" id="k1" style="left:160px;top:400px"><div class="lg"><img src="assets/v3/x-logo-black.png" style="height:112px"></div><div class="hd">@aMinimalSocial</div></div>
+    <div class="card" id="k2" style="left:720px;top:400px"><div class="lg"><img src="assets/v3/instagram-glyph-gradient.svg" style="height:140px"></div><div class="hd">@aMinimalSocial</div></div>
+    <div class="card" id="k3" style="left:1280px;top:400px"><div class="lg"><img src="assets/v3/youtube-logo.png" style="height:104px"></div><div class="hd">@aMinimalSocial</div></div>
+  </div>
+
+  <!-- Final -->
   <div class="scene" id="s9">
-    <img class="logo" id="logo9" src="assets/minimal-logo.png" style="width:220px;left:850px;top:190px">
-    <div class="abs serif h2" id="t9a" style="top:460px;font-size:120px"></div>
-    <div class="abs sub" id="t9b" style="top:640px"></div>
-    <div class="abs fine" id="t9c" style="top:930px;padding:0 220px">Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.<br>Tux the penguin by Larry Ewing, Simon Budig and Garrett LeSage.</div>
+    <img class="logo" id="logo9" src="assets/minimal-logo.png" style="width:200px;left:300px;top:170px">
+    <div class="serif" id="t9a" style="position:absolute;left:300px;top:430px;width:1000px;font-size:104px;line-height:1.05"></div>
+    <div id="t9b" style="position:absolute;left:300px;top:720px;font-size:56px;font-weight:600;letter-spacing:-.025em;color:#16171c">https://gominimal.app</div>
+    <div class="qrcard" id="qr9" style="left:1330px;top:250px;width:380px;height:380px"><img src="assets/v3/qr-gominimal.png"></div>
+    <div id="t9c" style="position:absolute;left:1330px;top:660px;width:380px;text-align:center;font-size:28px;font-weight:500;color:#4b4f59">Scan to visit</div>
+  </div>
+
+  <!-- Credits -->
+  <div class="scene" id="s11">
+    <div class="serif" id="t11" style="position:absolute;left:210px;top:90px;font-size:84px">Credits</div>
+    <div class="cred" id="cr1" style="position:absolute;left:210px;top:230px;width:760px"><b>Linux®</b> is the registered trademark of Linus Torvalds in the U.S. and other countries. Tux the penguin by Larry Ewing, Simon Budig and Garrett LeSage (Wikimedia Commons).</div>
+    <div class="cred" id="cr2" style="position:absolute;left:210px;top:410px;width:760px"><b>Apple, the Apple logo, iPhone, iPad, Mac</b> and <b>App Store</b> are trademarks of Apple Inc., registered in the U.S. and other countries and regions. Apple product images and the App Store badge are used under Apple’s marketing guidelines; Apple does not sponsor or endorse Minimal.</div>
+    <div class="cred" id="cr3" style="position:absolute;left:210px;top:680px;width:760px"><b>Microsoft</b> and <b>Windows</b> are trademarks of the Microsoft group of companies.</div>
+    <div class="cred" id="cr4" style="position:absolute;left:990px;top:230px;width:720px"><b>Android</b> is a trademark of Google LLC. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.</div>
+    <div class="cred" id="cr5" style="position:absolute;left:990px;top:440px;width:720px"><b>YouTube</b> and the YouTube logo are trademarks of Google LLC. <b>Instagram</b> is a trademark of Meta. <b>X</b> and the X logo are trademarks of X Corp.</div>
+    <div class="cred" id="cr6" style="position:absolute;left:990px;top:620px;width:720px">Music: “Earth” by holizna (CC0). Mac, iPad and Web screens show the Minimal Clock web app. All other marks belong to their respective owners.</div>
   </div>
 </div>
-
 <script>
 // ---------- tiny deterministic timeline engine ----------
 function bez(x1,y1,x2,y2){
@@ -161,74 +200,83 @@ function inUp(el,t0,dur=1.2,rise=40,blur=14,s0=1){tw(el,'o',0,1,t0,dur*.75,'out'
 const $=id=>document.getElementById(id);
 
 // ---------- timeline (seconds) ----------
-const T={end:60.8};
+const T={end:86.5};
 window.DURATION=T.end;
-// across-the-screen helpers: elements travel in from one side and leave through the other
 function sweepIn(el,t0,dur=1.6,fromX=1900,blur=16,ease='out'){tw(el,'o',0,1,t0,dur*.45,'out');tw(el,'x',fromX,0,t0,dur,ease);tw(el,'b',blur,0,t0,dur*.8,'out');}
 function sweepOut(el,t0,dur=1.2,toX=-1900){tw(el,'x',0,toX,t0,dur,'io');tw(el,'o',1,0,t0+dur*.5,dur*.5,'io');tw(el,'b',0,12,t0+dur*.3,dur*.7,'io');}
+// plain versions (no blur / tilt / shadow) for Apple product images, which must not be altered
+function plainIn(el,t0,dur=1.5,fromX=1500){tw(el,'o',0,1,t0,dur*.4,'out');tw(el,'x',fromX,0,t0,dur,'out');}
+function plainOut(el,t0,dur=1.0,toX=-1700){tw(el,'x',0,toX,t0,dur,'io');tw(el,'o',1,0,t0+dur*.5,dur*.5,'io');}
 function drift(el,t0,t1,px){tw(el,'dx',0,px,t0,t1-t0,'lin');}
-const $$=s=>[...document.querySelectorAll(s)];
 
-// S0  "Introducing Minimal" opening title
+// S0 opening
 words($('t0'),'Introducing Minimal',.4,.16,1.5,46,18);
 sweepOut($('t0'),4.0,1.3,-2300);
-// S1  logo sweeps in from the right, rolls slightly, leaves to the left
-{const l=$('logo1');
- sweepIn(l,4.5,1.7,2000,18,'out');tw(l,'rz',14,0,4.5,1.7,'out');tw(l,'s',.9,1,4.5,1.7,'out');
- drift(l,6.2,8.4,-40);sweepOut(l,7.7,1.2,-2300);}
-// S2  statement
+// S1 logo
+{const l=$('logo1');sweepIn(l,4.5,1.7,2000,18,'out');tw(l,'rz',14,0,4.5,1.7,'out');tw(l,'s',.9,1,4.5,1.7,'out');drift(l,6.2,8.4,-40);sweepOut(l,7.7,1.2,-2300);}
+// S2 statement (+ "For everything." moved here)
 {words($('t2a'),'Minimal is a tech brand',8.5,.1,1.2,34,14);
  words($('t2b'),'that makes simple apps.',9.7,.1,1.2,34,14);
- [$('t2a'),$('t2b')].forEach((e,i)=>{tw(e,'x',700,0,8.4+i*.5,1.8,'out');tw(e,'dx',0,-60,10.2,2.8,'lin');sweepOut(e,12.8+i*.12,1.2,-2200);});}
-// S3  whole apps
-{words($('t3a'),'Whole apps.',13.7,.1,1.3,40,16);
- words($('t3b'),'For everything.',15.2,.1,1.3,40,16);
- $('t3c').textContent='Complete apps, not stripped-down fragments.';inUp($('t3c'),16.9,1.2,26,10);
- [$('t3a'),$('t3b'),$('t3c')].forEach((e,i)=>{tw(e,'x',900,0,13.6+i*.5+(i==1?.9:0),1.9,'out');sweepOut(e,18.5+i*.12,1.2,-2300);});}
-// S4  Minimal Clock — text from the left, phone sweeps in from the right, then races back across the frame
-{const o=19.2;
- const c4=$('c4');
+ words($('t2c'),'For everything.',11.1,.1,1.2,34,14);
+ [$('t2a'),$('t2b'),$('t2c')].forEach((e,i)=>{tw(e,'x',700,0,8.4+i*.6+(i==2?.5:0),1.8,'out');tw(e,'dx',0,-60,10.4,3.4,'lin');sweepOut(e,14.3+i*.12,1.2,-2200);});}
+// S4 Clock
+{const o=15.4;
  const parts=[$('badge4'),$('t4a'),$('t4b'),...[...$('f4').children]];
  sweepIn($('badge4'),o+.1,1.5,-1400,14);
  words($('t4a'),'Minimal Clock',o+.5,.1,1.2,30,12);tw($('t4a'),'x',-900,0,o+.3,1.7,'out');
  $('t4b').textContent='Clock, timer, stopwatch and countdowns.';sweepIn($('t4b'),o+1.2,1.5,-1300,10);
- [...$('f4').children].forEach((f,i)=>sweepIn(f,o+2.2+i*.3,1.4,-1200,8));
+ [...$('f4').children].forEach((f,i)=>sweepIn(f,o+2.0+i*.28,1.4,-1200,8));
+ const bd=$('badge'),qr=$('qr4'),r4=$('r4');
+ // badge: official artwork, no blur / no effects
+ plainIn(bd,o+3.4,1.4,-1300);sweepIn(qr,o+3.7,1.5,-1300,0);sweepIn(r4.children[2],o+3.9,1.4,-1200,6);sweepIn(r4.children[3],o+4.3,1.4,-1200,6);
  const ph=$('phone');
  sweepIn(ph,o+.1,2.0,1900,16);tw(ph,'ry',-38,0,o+.1,2.1,'out');tw(ph,'rz',10,0,o+.1,2.1,'out');tw(ph,'s',.9,1,o+.1,2.0,'out');
  tw(ph,'y',0,-18,o+2.4,6.0,'io');
- // exit: left column leaves first, phone crosses the whole frame right→left
- parts.forEach((p,i)=>sweepOut(p,o+8.3+i*.08,1.1,-1500));
- sweepOut(ph,o+8.6,1.5,-3300);tw(ph,'rz',0,-12,o+8.6,1.5,'io');tw(ph,'ry',0,30,o+8.6,1.5,'io');}
-// S5  Minimal Mail — coming soon
-{const a=$('t5a'),b=$('t5b');
- words(a,'Minimal Mail',30.0,.12,1.3,40,16);sweepIn(a,29.9,1.8,2000,10);
- sweepIn(b,31.2,1.6,1500,12);tw(b,'s',.94,1,31.2,1.6,'out');
- drift(a,31.8,33.9,-70);drift(b,32.8,33.9,-30);
- sweepOut(a,33.9,1.2,-2300);sweepOut(b,34.0,1.2,-2300);}
-// S6  Minimal Notes
-{const a=$('t6a'),b=$('t6b');
- words(a,'Minimal Notes',35.0,.12,1.3,40,16);sweepIn(a,34.9,1.8,2000,10);
- $('t6b').textContent='Local-first notes. Themes. A WYSIWYG editor.';sweepIn(b,36.3,1.6,1600,10);
- drift(a,36.8,39.0,-70);drift(b,37.9,39.0,-30);
- sweepOut(a,39.0,1.2,-2300);sweepOut(b,39.1,1.2,-2300);}
-// S7  platforms — chips sweep across the frame and keep drifting
-{const a=$('t7a');
- words(a,'For every platform.',40.1,.1,1.3,40,16);sweepIn(a,40.0,1.8,1800,10);
- const cs=$$('.c');cs.forEach((c,i)=>{sweepIn(c,41.4+i*.18,1.5,1900+i*140,10);tw(c,'rz',8,0,41.4+i*.18,1.5,'out');});
- drift($('chips'),41.4,46.6,-150);
- sweepOut(a,46.4,1.2,-2300);sweepOut($('chips'),46.5,1.2,-2600);}
-// S8  Including for the Tux → Tux → Linux®
-{const a=$('t8a');
- words(a,'Including for the Tux',47.6,.13,1.2,36,14);sweepIn(a,47.5,1.6,1700,8);
- const tx=$('tux');sweepIn(tx,49.2,1.9,2000,14);tw(tx,'rz',-35,0,49.2,1.9,'out');tw(tx,'s',.8,1,49.2,1.9,'out');
- const lx=$('t8b');sweepIn(lx,50.8,1.6,-1700,12);
- sweepOut(a,54.4,1.1,-2300);sweepOut(tx,54.5,1.2,-2300);sweepOut(lx,54.6,1.2,-2300);}
-// S9  end card
-{const lg=$('logo9');sweepIn(lg,55.7,1.6,2000,14);tw(lg,'rz',12,0,55.7,1.6,'out');
- words($('t9a'),'Minimal',56.6,.1,1.2,30,12);
- $('t9b').textContent='Simple apps, made well.';inUp($('t9b'),57.4,1.1,24,10);
- inUp($('t9c'),58.1,1.1,14,6);
- [lg,$('t9a'),$('t9b'),$('t9c')].forEach(e=>tw(e,'o',1,0,T.end-.9,.9,'io'));}
+ const ex=o+9.4;
+ parts.forEach((p,i)=>sweepOut(p,ex+i*.07,1.1,-1500));
+ plainOut(bd,ex+.5,1.1,-1500);sweepOut(qr,ex+.55,1.1,-1500);sweepOut(r4.children[2],ex+.6,1.1,-1500);sweepOut(r4.children[3],ex+.65,1.1,-1500);
+ sweepOut(ph,ex+.3,1.5,-3300);tw(ph,'rz',0,-12,ex+.3,1.5,'io');tw(ph,'ry',0,30,ex+.3,1.5,'io');}
+// S5 Mail
+{const i=$('icon5'),a=$('t5a'),b=$('t5b');
+ sweepIn(i,27.7,1.9,2100,10);tw(i,'rz',12,0,27.7,1.9,'out');
+ words(a,'Minimal Mail',28.5,.12,1.3,40,16);sweepIn(a,28.4,1.8,2000,10);
+ sweepIn(b,29.7,1.6,1500,12);tw(b,'s',.94,1,29.7,1.6,'out');
+ [i,a,b].forEach((e,k)=>{drift(e,30.2,32.6,-60+k*12);});
+ sweepOut(i,32.6,1.2,-2300);sweepOut(a,32.7,1.2,-2300);sweepOut(b,32.8,1.2,-2300);}
+// S6 Notes
+{const i=$('icon6'),a=$('t6a'),b=$('t6b');
+ sweepIn(i,33.3,1.9,2100,10);tw(i,'rz',12,0,33.3,1.9,'out');
+ words(a,'Minimal Notes',34.1,.12,1.3,40,16);sweepIn(a,34.0,1.8,2000,10);
+ $('t6b').textContent='Local-first notes. With themes.';sweepIn(b,35.4,1.6,1600,10);
+ [i,a,b].forEach((e,k)=>{drift(e,35.9,38.0,-60+k*12);});
+ sweepOut(i,38.0,1.2,-2300);sweepOut(a,38.1,1.2,-2300);sweepOut(b,38.2,1.2,-2300);}
+// Platforms — one slide each. Apple images: plain slide only (no tilt, blur or shadow).
+{const base=39.0,step=2.9;
+ const slide=(k,nameEl,devEl,plain)=>{const p=base+k*step;
+  sweepIn(nameEl,p,1.5,-1300,10);plain?plainIn(devEl,p+.1,1.5,1500):sweepIn(devEl,p+.1,1.6,1600,6);
+  sweepOut(nameEl,p+2.0,1.0,-1700);plain?plainOut(devEl,p+2.0,1.0,-1900):sweepOut(devEl,p+2.0,1.0,-1900);};
+ slide(0,$('n1'),$('d1'),true);slide(1,$('n2'),$('d2'),true);slide(2,$('n3'),$('d3'),true);
+ {const p=base+3*step;sweepIn($('n4'),p,1.6,1800,10);drift($('n4'),p+1.2,p+2.0,-40);sweepOut($('n4'),p+2.0,1.0,-2300);}
+ slide(4,$('n5'),$('d5'),false);
+ {const p=base+5*step;sweepIn($('n6'),p,1.5,-1300,10);sweepIn($('c6'),p+.4,1.3,-1300,8);sweepIn($('d6'),p+.1,1.6,1600,6);
+  sweepOut($('n6'),p+2.0,1.0,-1700);sweepOut($('c6'),p+2.05,1.0,-1700);sweepOut($('d6'),p+2.0,1.0,-1900);}}
+// S8 Tux
+{const a=$('t8a');words(a,'Including for the Tux',56.5,.13,1.2,36,14);sweepIn(a,56.4,1.6,1700,8);
+ const tx=$('tux');sweepIn(tx,58.1,1.9,2000,14);tw(tx,'rz',-35,0,58.1,1.9,'out');tw(tx,'s',.8,1,58.1,1.9,'out');
+ const lx=$('t8b');sweepIn(lx,59.7,1.6,-1700,12);
+ sweepOut(a,63.2,1.1,-2300);sweepOut(tx,63.3,1.2,-2300);sweepOut(lx,63.4,1.2,-2300);}
+// S10 Socials
+{words($('t10'),'Follow us on',64.7,.12,1.2,36,14);sweepIn($('t10'),64.6,1.6,1700,8);
+ [$('k1'),$('k2'),$('k3')].forEach((k,i)=>{sweepIn(k,65.8+i*.3,1.7,2000+i*250,6);tw(k,'y',0,0,0,1,'out');sweepOut(k,69.5+i*.12,1.2,-2300);});
+ sweepOut($('t10'),69.4,1.1,-2300);}
+// S9 Final
+{const lg=$('logo9');sweepIn(lg,70.9,1.6,2000,14);tw(lg,'rz',12,0,70.9,1.6,'out');
+ words($('t9a'),'Check out the latest news',71.6,.1,1.2,30,12);sweepIn($('t9a'),71.5,1.6,1500,6);
+ sweepIn($('t9b'),72.5,1.5,1500,6);sweepIn($('qr9'),72.9,1.7,2000,0);sweepIn($('t9c'),73.4,1.4,2000,4);
+ [lg,$('t9a'),$('t9b'),$('qr9'),$('t9c')].forEach((e,i)=>sweepOut(e,77.4+i*.08,1.2,-2300));}
+// S11 Credits
+{sweepIn($('t11'),78.3,1.5,1500,8);['cr1','cr2','cr3','cr4','cr5','cr6'].forEach((id,i)=>sweepIn($(id),78.6+i*.3,1.5,1500,6));
+ tw($('s11'),'o',1,0,T.end-.9,.9,'io');}
 document.fonts.ready.then(()=>{window.READY=true;renderAt(0);});
 </script>
 </body></html>
