@@ -40,10 +40,13 @@ img.logo{position:absolute;display:block}
   <div class="orb" id="o2" style="width:420px;height:420px;left:1580px;top:-120px"></div>
   <div class="orb" id="o3" style="width:300px;height:300px;left:1500px;top:800px;opacity:.8"></div>
 
+  <!-- S0 opening title -->
+  <div class="scene" id="s0">
+    <div class="abs serif" id="t0" style="top:400px;font-size:190px;line-height:1.05"></div>
+  </div>
   <!-- S1 logo -->
   <div class="scene" id="s1">
-    <img class="logo" id="logo1" src="assets/minimal-logo.png" style="width:300px;left:810px;top:250px">
-    <div class="abs serif h1" id="t1" style="top:600px"></div>
+    <img class="logo" id="logo1" src="assets/minimal-logo.png" style="width:420px;left:750px;top:330px">
   </div>
 
   <!-- S2 brand statement -->
@@ -61,7 +64,8 @@ img.logo{position:absolute;display:block}
 
   <!-- S4 clock -->
   <div class="scene" id="s4">
-    <div id="c4" style="position:absolute;left:210px;top:250px;width:900px">
+    <div id="c4" style="position:absolute;left:210px;top:150px;width:900px">
+      <img id="badge4" src="assets/minimal-logo.png" style="width:104px;display:block;margin-bottom:22px">
       <div class="serif" id="t4a" style="font-size:124px;line-height:1.05;margin-bottom:26px"></div>
       <div class="sub" id="t4b" style="margin-bottom:56px;font-size:38px"></div>
       <div id="f4">
@@ -94,7 +98,7 @@ img.logo{position:absolute;display:block}
     </div>
   </div>
   <div class="scene" id="s8">
-    <div class="abs serif h1" id="t8a" style="top:90px;font-size:136px"></div>
+    <div class="abs h1" id="t8a" style="top:80px;font-size:128px;font-family:'Inter Display','Inter',sans-serif;font-weight:700;letter-spacing:-.04em;line-height:1.05"></div>
     <img class="logo" id="tux" src="assets/Tux.svg" style="height:420px;left:810px;top:290px">
     <div class="abs linux" id="t8b" style="top:790px">Linux<sup>®</sup></div>
   </div>
@@ -117,8 +121,8 @@ function bez(x1,y1,x2,y2){
     for(let i=0;i<8;i++){const e=sx(t)-x; if(Math.abs(e)<1e-6)break; const d=dx(t); if(Math.abs(d)<1e-6)break; t-=e/d;}
     return sy(t);};
 }
-const EASE={out:bez(.16,1,.3,1),io:bez(.65,0,.35,1),soft:bez(.22,1,.36,1),inn:bez(.55,0,1,.45)};
-const DEF={o:1,x:0,y:0,s:1,b:0,ry:0,rx:0};
+const EASE={out:bez(.16,1,.3,1),io:bez(.65,0,.35,1),soft:bez(.22,1,.36,1),lin:x=>x,inn:bez(.55,0,1,.45)};
+const DEF={o:1,x:0,y:0,s:1,b:0,ry:0,rx:0,dx:0,rz:0};
 const tweens=new Map(); // el -> prop -> [..]
 function tw(el,prop,from,to,t0,dur,ease='out'){
   if(!tweens.has(el))tweens.set(el,{}); const m=tweens.get(el);
@@ -135,7 +139,7 @@ function renderAt(t){
     const v={}; for(const p in DEF)v[p]=val(m[p],t,DEF[p]);
     el.style.opacity=v.o;
     el.style.visibility=v.o<=0.001?'hidden':'visible';
-    el.style.transform=`perspective(1600px) translate(${v.x}px,${v.y}px) rotateX(${v.rx}deg) rotateY(${v.ry}deg) scale(${v.s})`;
+    el.style.transform=`perspective(1600px) translate(${v.x+v.dx}px,${v.y}px) rotateZ(${v.rz}deg) rotateX(${v.rx}deg) rotateY(${v.ry}deg) scale(${v.s})`;
     el.style.filter=v.b>0.05?`blur(${v.b}px)`:'none';
   }
   // slow ambient drift of spheres
@@ -157,74 +161,74 @@ function inUp(el,t0,dur=1.2,rise=40,blur=14,s0=1){tw(el,'o',0,1,t0,dur*.75,'out'
 const $=id=>document.getElementById(id);
 
 // ---------- timeline (seconds) ----------
-const T={s1:0,s2:5.0,s3:10.6,s4:16.6,s5:26.2,s6:30.8,s7:35.6,s8:41.2,s9:49.0,end:54.5};
+const T={end:60.8};
 window.DURATION=T.end;
+// across-the-screen helpers: elements travel in from one side and leave through the other
+function sweepIn(el,t0,dur=1.6,fromX=1900,blur=16,ease='out'){tw(el,'o',0,1,t0,dur*.45,'out');tw(el,'x',fromX,0,t0,dur,ease);tw(el,'b',blur,0,t0,dur*.8,'out');}
+function sweepOut(el,t0,dur=1.2,toX=-1900){tw(el,'x',0,toX,t0,dur,'io');tw(el,'o',1,0,t0+dur*.5,dur*.5,'io');tw(el,'b',0,12,t0+dur*.3,dur*.7,'io');}
+function drift(el,t0,t1,px){tw(el,'dx',0,px,t0,t1-t0,'lin');}
+const $$=s=>[...document.querySelectorAll(s)];
 
-// S1 logo
-{const o=T.s1;
- tw($('logo1'),'o',0,1,o+.3,1.1,'out');tw($('logo1'),'s',.82,1,o+.3,1.6,'out');tw($('logo1'),'b',18,0,o+.3,1.3,'out');
- words($('t1'),'Minimal',o+1.2,.1,1.2,30,12);
- sceneOut($('s1'),T.s2-.9,.8);
-}
-// S2
-{const o=T.s2;
- words($('t2a'),'Minimal is a tech brand',o+.35,.1,1.2);
- words($('t2b'),'that makes simple apps.',o+1.55,.1,1.2,34,14,{muted:[]});
- sceneOut($('s2'),T.s3-.9,.8);
-}
-// S3
-{const o=T.s3;
- words($('t3a'),'Whole apps.',o+.3,.1,1.3,40,16);
- words($('t3b'),'For everything.',o+1.9,.1,1.3,40,16);
- $('t3c').textContent='Complete apps, not stripped-down fragments.';inUp($('t3c'),o+3.7,1.2,26,10);
- sceneOut($('s3'),T.s4-.9,.8);
-}
-// S4 clock
-{const o=T.s4;
- words($('t4a'),'Minimal Clock',o+.3,.1,1.2,34,14);
- $('t4b').textContent='Clock, timer, stopwatch and countdowns.';inUp($('t4b'),o+1.2,1.1,24,10);
- const fs=$('f4').children; [...fs].forEach((f,i)=>inUp(f,o+2.3+i*.38,1.0,24,8));
+// S0  "Introducing Minimal" opening title
+words($('t0'),'Introducing Minimal',.4,.16,1.5,46,18);
+sweepOut($('t0'),4.0,1.3,-2300);
+// S1  logo sweeps in from the right, rolls slightly, leaves to the left
+{const l=$('logo1');
+ sweepIn(l,4.5,1.7,2000,18,'out');tw(l,'rz',14,0,4.5,1.7,'out');tw(l,'s',.9,1,4.5,1.7,'out');
+ drift(l,6.2,8.4,-40);sweepOut(l,7.7,1.2,-2300);}
+// S2  statement
+{words($('t2a'),'Minimal is a tech brand',8.5,.1,1.2,34,14);
+ words($('t2b'),'that makes simple apps.',9.7,.1,1.2,34,14);
+ [$('t2a'),$('t2b')].forEach((e,i)=>{tw(e,'x',700,0,8.4+i*.5,1.8,'out');tw(e,'dx',0,-60,10.2,2.8,'lin');sweepOut(e,12.8+i*.12,1.2,-2200);});}
+// S3  whole apps
+{words($('t3a'),'Whole apps.',13.7,.1,1.3,40,16);
+ words($('t3b'),'For everything.',15.2,.1,1.3,40,16);
+ $('t3c').textContent='Complete apps, not stripped-down fragments.';inUp($('t3c'),16.9,1.2,26,10);
+ [$('t3a'),$('t3b'),$('t3c')].forEach((e,i)=>{tw(e,'x',900,0,13.6+i*.5+(i==1?.9:0),1.9,'out');sweepOut(e,18.5+i*.12,1.2,-2300);});}
+// S4  Minimal Clock — text from the left, phone sweeps in from the right, then races back across the frame
+{const o=19.2;
+ const c4=$('c4');
+ const parts=[$('badge4'),$('t4a'),$('t4b'),...[...$('f4').children]];
+ sweepIn($('badge4'),o+.1,1.5,-1400,14);
+ words($('t4a'),'Minimal Clock',o+.5,.1,1.2,30,12);tw($('t4a'),'x',-900,0,o+.3,1.7,'out');
+ $('t4b').textContent='Clock, timer, stopwatch and countdowns.';sweepIn($('t4b'),o+1.2,1.5,-1300,10);
+ [...$('f4').children].forEach((f,i)=>sweepIn(f,o+2.2+i*.3,1.4,-1200,8));
  const ph=$('phone');
- tw(ph,'o',0,1,o+.2,1.0,'out');tw(ph,'y',220,0,o+.2,1.7,'out');tw(ph,'ry',-16,0,o+.2,1.9,'out');tw(ph,'b',14,0,o+.2,1.2,'out');
- // slow ambient float after entry
- const sh=$('shot');
- tw(ph,'s',1,1.045,o+2.0,6.5,'io');tw(ph,'y',0,-14,o+2.0,6.5,'io');
- sceneOut($('s4'),T.s5-.9,.8);
-}
-// S5 mail
-{const o=T.s5;
- words($('t5a'),'Minimal Mail',o+.3,.12,1.3,40,16);
- inUp($('t5b'),o+1.7,1.1,30,10,.94);
- sceneOut($('s5'),T.s6-.9,.8);
-}
-// S6 notes
-{const o=T.s6;
- words($('t6a'),'Minimal Notes',o+.3,.12,1.3,40,16);
- $('t6b').textContent='Local-first notes. Themes. A WYSIWYG editor.';inUp($('t6b'),o+1.6,1.2,26,10);
- sceneOut($('s6'),T.s7-.9,.8);
-}
-// S7 platforms
-{const o=T.s7;
- words($('t7a'),'For every platform.',o+.3,.1,1.3,40,16);
- [...document.querySelectorAll('.c')].forEach((c,i)=>inUp(c,o+1.9+i*.22,.9,30,8,.9));
- sceneOut($('s7'),T.s8-1.0,.8);
-}
-// S8 tux
-{const o=T.s8;
- words($('t8a'),'Including for the Tux',o+.2,.12,1.3,40,16);
- const tx=$('tux'); tw(tx,'o',0,1,o+2.0,1.0,'out');tw(tx,'y',90,0,o+2.0,1.6,'out');tw(tx,'s',.78,1,o+2.0,1.6,'out');tw(tx,'b',14,0,o+2.0,1.2,'out');
- const lx=$('t8b'); inUp(lx,o+3.5,1.2,40,14,.96);
- sceneOut($('s8'),T.s9-.9,.8);
-}
-// S9 end
-{const o=T.s9;
- const lg=$('logo9');tw(lg,'o',0,1,o+.2,1.0,'out');tw(lg,'s',.86,1,o+.2,1.5,'out');tw(lg,'b',14,0,o+.2,1.2,'out');
- words($('t9a'),'Minimal',o+.9,.1,1.2,30,12);
- $('t9b').textContent='Simple apps, made well.';inUp($('t9b'),o+1.7,1.1,24,10);
- inUp($('t9c'),o+2.4,1.1,14,6);
- tw($('s9'),'o',1,0,T.end-.9,.9,'io');
-}
-// initial scene visibility
+ sweepIn(ph,o+.1,2.0,1900,16);tw(ph,'ry',-38,0,o+.1,2.1,'out');tw(ph,'rz',10,0,o+.1,2.1,'out');tw(ph,'s',.9,1,o+.1,2.0,'out');
+ tw(ph,'y',0,-18,o+2.4,6.0,'io');
+ // exit: left column leaves first, phone crosses the whole frame right→left
+ parts.forEach((p,i)=>sweepOut(p,o+8.3+i*.08,1.1,-1500));
+ sweepOut(ph,o+8.6,1.5,-3300);tw(ph,'rz',0,-12,o+8.6,1.5,'io');tw(ph,'ry',0,30,o+8.6,1.5,'io');}
+// S5  Minimal Mail — coming soon
+{const a=$('t5a'),b=$('t5b');
+ words(a,'Minimal Mail',30.0,.12,1.3,40,16);sweepIn(a,29.9,1.8,2000,10);
+ sweepIn(b,31.2,1.6,1500,12);tw(b,'s',.94,1,31.2,1.6,'out');
+ drift(a,31.8,33.9,-70);drift(b,32.8,33.9,-30);
+ sweepOut(a,33.9,1.2,-2300);sweepOut(b,34.0,1.2,-2300);}
+// S6  Minimal Notes
+{const a=$('t6a'),b=$('t6b');
+ words(a,'Minimal Notes',35.0,.12,1.3,40,16);sweepIn(a,34.9,1.8,2000,10);
+ $('t6b').textContent='Local-first notes. Themes. A WYSIWYG editor.';sweepIn(b,36.3,1.6,1600,10);
+ drift(a,36.8,39.0,-70);drift(b,37.9,39.0,-30);
+ sweepOut(a,39.0,1.2,-2300);sweepOut(b,39.1,1.2,-2300);}
+// S7  platforms — chips sweep across the frame and keep drifting
+{const a=$('t7a');
+ words(a,'For every platform.',40.1,.1,1.3,40,16);sweepIn(a,40.0,1.8,1800,10);
+ const cs=$$('.c');cs.forEach((c,i)=>{sweepIn(c,41.4+i*.18,1.5,1900+i*140,10);tw(c,'rz',8,0,41.4+i*.18,1.5,'out');});
+ drift($('chips'),41.4,46.6,-150);
+ sweepOut(a,46.4,1.2,-2300);sweepOut($('chips'),46.5,1.2,-2600);}
+// S8  Including for the Tux → Tux → Linux®
+{const a=$('t8a');
+ words(a,'Including for the Tux',47.6,.13,1.2,36,14);sweepIn(a,47.5,1.6,1700,8);
+ const tx=$('tux');sweepIn(tx,49.2,1.9,2000,14);tw(tx,'rz',-35,0,49.2,1.9,'out');tw(tx,'s',.8,1,49.2,1.9,'out');
+ const lx=$('t8b');sweepIn(lx,50.8,1.6,-1700,12);
+ sweepOut(a,54.4,1.1,-2300);sweepOut(tx,54.5,1.2,-2300);sweepOut(lx,54.6,1.2,-2300);}
+// S9  end card
+{const lg=$('logo9');sweepIn(lg,55.7,1.6,2000,14);tw(lg,'rz',12,0,55.7,1.6,'out');
+ words($('t9a'),'Minimal',56.6,.1,1.2,30,12);
+ $('t9b').textContent='Simple apps, made well.';inUp($('t9b'),57.4,1.1,24,10);
+ inUp($('t9c'),58.1,1.1,14,6);
+ [lg,$('t9a'),$('t9b'),$('t9c')].forEach(e=>tw(e,'o',1,0,T.end-.9,.9,'io'));}
 document.fonts.ready.then(()=>{window.READY=true;renderAt(0);});
 </script>
 </body></html>
